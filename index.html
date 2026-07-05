@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="The official End1dy Bloxflip leaderboard. Wager under code endidy, climb the board, and split the prize. Top 3 ranked live." />
+  <meta property="og:title" content="END1DY — Bloxflip Leaderboard" />
+  <meta property="og:description" content="Wager under code endidy, climb the board, split the prize." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#05070D" />
+  <title>END1DY — Bloxflip Leaderboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #05070D;
+      --bg2:       #080B14;
+      --card:      #0A0D18;
+      --card2:     #10141F;
+      --blue:      #2F5FFF;
+      --yellow:    #FFC940;
+      --iceblue:   #4FC3FF;
+      --white:     #EEF3FF;
+      --muted:     #7C89AD;
+      --border:    rgba(47,95,255,0.25);
+      --glow-b:    0 0 40px rgba(47,95,255,0.35);
+      --glow-y:    0 0 40px rgba(255,201,64,0.35);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── SCROLLBAR ──────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 3px; }
+
+    /* ─── NOISE TEXTURE OVERLAY ──────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ─── GRID BG ─────────────────────────────────────────────── */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(47,95,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(47,95,255,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── NAV ─────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      height: 68px;
+      background: rgba(5,7,13,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 3px;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--blue), var(--yellow));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-ctas {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 20px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--white);
+    }
+    .btn-ghost:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      box-shadow: var(--glow-b);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--yellow));
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(47,95,255,0.4);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 28px rgba(47,95,255,0.6);
+    }
+
+    .btn-outline-m {
+      background: transparent;
+      border: 1px solid var(--yellow);
+      color: var(--yellow);
+    }
+    .btn-outline-m:hover {
+      background: rgba(255,201,64,0.08);
+      box-shadow: var(--glow-y);
+    }
+
+    /* ─── SECTIONS ────────────────────────────────────────────── */
+    section, .hero {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── HERO ────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 40px 80px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(47,95,255,0.18) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      animation: floatOrb1 12s ease-in-out infinite;
+    }
+
+    .hero-glow-2 {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,201,64,0.12) 0%, transparent 70%);
+      top: 30%; left: 60%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      animation: floatOrb2 14s ease-in-out infinite;
+    }
+
+    @keyframes floatOrb1 {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50%      { transform: translate(-46%, -54%) scale(1.1); }
+    }
+
+    @keyframes floatOrb2 {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50%      { transform: translate(-55%, -45%) scale(0.9); }
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,201,64,0.1);
+      border: 1px solid rgba(255,201,64,0.3);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 32px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--yellow);
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(72px, 14vw, 180px);
+      line-height: 0.9;
+      letter-spacing: 6px;
+      margin-bottom: 8px;
+      position: relative;
+    }
+
+    .hero-title .line1 {
+      display: block;
+      color: var(--white);
+    }
+
+    .hero-title .line2 {
+      display: block;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--yellow) 60%, var(--iceblue) 100%);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      animation: gradientShift 6s ease-in-out infinite;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50%      { background-position: 100% 50%; }
+    }
+
+    /* glitch effect on hover */
+    .hero-title .line2::before,
+    .hero-title .line2::after {
+      content: 'END1DY';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      background: linear-gradient(135deg, var(--blue), var(--yellow));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: glitch1 4s infinite;
+    }
+
+    .hero-title .line2::after {
+      animation: glitch2 4s infinite;
+      background: linear-gradient(135deg, var(--iceblue), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    @keyframes glitch1 {
+      0%, 90%, 100% { clip-path: none; transform: translateX(-50%); opacity: 0; }
+      92% { clip-path: polygon(0 15%, 100% 15%, 100% 35%, 0 35%); transform: translateX(calc(-50% + 3px)); opacity: 0.7; }
+      94% { clip-path: polygon(0 60%, 100% 60%, 100% 75%, 0 75%); transform: translateX(calc(-50% - 2px)); opacity: 0.7; }
+      96% { clip-path: none; opacity: 0; }
+    }
+
+    @keyframes glitch2 {
+      0%, 90%, 100% { clip-path: none; transform: translateX(-50%); opacity: 0; }
+      91% { clip-path: polygon(0 50%, 100% 50%, 100% 65%, 0 65%); transform: translateX(calc(-50% - 3px)); opacity: 0.5; }
+      93% { clip-path: polygon(0 20%, 100% 20%, 100% 30%, 0 30%); transform: translateX(calc(-50% + 2px)); opacity: 0.5; }
+      95% { clip-path: none; opacity: 0; }
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 24px auto 40px;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    .hero-sub strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .code-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 20px;
+      margin-bottom: 36px;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .code-copy::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(47,95,255,0.1), rgba(255,201,64,0.05));
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .code-copy:hover::before { opacity: 1; }
+    .code-copy:hover { border-color: var(--blue); box-shadow: var(--glow-b); }
+
+    .code-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .code-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--blue), var(--yellow));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .code-icon {
+      color: var(--muted);
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .code-copy:hover .code-icon { color: var(--blue); }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ─── STATS STRIP ─────────────────────────────────────────── */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      z-index: 2;
+    }
+
+    .stat-cell {
+      background: var(--bg);
+      padding: 36px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-cell::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--blue), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .stat-cell:hover::after { opacity: 1; }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 52px;
+      letter-spacing: 2px;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--blue), var(--yellow));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* ─── COUNTDOWN ───────────────────────────────────────────── */
+    .countdown-bar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .countdown-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .countdown-units {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .cd-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .cd-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--iceblue);
+      line-height: 1;
+      min-width: 60px;
+      text-align: center;
+      background: var(--bg2);
+      border: 1px solid rgba(79,195,255,0.2);
+      border-radius: 6px;
+      padding: 8px 4px;
+    }
+
+    .cd-label {
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .cd-sep {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 24px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    /* ─── SECTIONS GENERAL ────────────────────────────────────── */
+    .section {
+      padding: 100px 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-eyebrow::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--blue);
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(42px, 5vw, 68px);
+      letter-spacing: 3px;
+      line-height: 1;
+      margin-bottom: 16px;
+      color: var(--white);
+    }
+
+    .section-sub {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 60px;
+      font-weight: 300;
+    }
+
+    /* ─── LEADERBOARD TABLE ───────────────────────────────────── */
+    .lb-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .lb-table thead tr {
+      background: var(--card2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lb-table thead th {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 16px 24px;
+      text-align: left;
+    }
+
+    .lb-table thead th:last-child { text-align: right; }
+
+    .lb-table tbody tr {
+      border-bottom: 1px solid rgba(47,95,255,0.08);
+      transition: background 0.15s;
+    }
+
+    .lb-table tbody tr:last-child { border-bottom: none; }
+    .lb-table tbody tr:hover { background: rgba(47,95,255,0.05); }
+
+    .lb-table td {
+      padding: 18px 24px;
+      font-size: 14px;
+    }
+
+    .lb-table td:last-child {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+    }
+
+    /* top 3 special rows */
+    .lb-table tbody tr.rank-1 { background: rgba(255,215,0,0.04); }
+    .lb-table tbody tr.rank-2 { background: rgba(192,192,192,0.03); }
+    .lb-table tbody tr.rank-3 { background: rgba(205,127,50,0.03); }
+    .lb-table tbody tr.rank-1:hover { background: rgba(255,215,0,0.07); }
+    .lb-table tbody tr.rank-2:hover { background: rgba(192,192,192,0.06); }
+    .lb-table tbody tr.rank-3:hover { background: rgba(205,127,50,0.06); }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .rank-1 .rank-badge { background: rgba(255,215,0,0.15); color: #FFD700; border: 1px solid rgba(255,215,0,0.3); animation: goldPulse 2.4s ease-in-out infinite; }
+
+    @keyframes goldPulse {
+      0%, 100% { box-shadow: 0 0 0 rgba(255,215,0,0); }
+      50%      { box-shadow: 0 0 14px rgba(255,215,0,0.6); }
+    }
+    .rank-2 .rank-badge { background: rgba(192,192,192,0.1); color: #C0C0C0; border: 1px solid rgba(192,192,192,0.2); }
+    .rank-3 .rank-badge { background: rgba(205,127,50,0.12); color: #CD7F32; border: 1px solid rgba(205,127,50,0.25); }
+    .rank-other .rank-badge { background: rgba(47,95,255,0.08); color: var(--muted); border: 1px solid var(--border); }
+
+    .player-name {
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .prize-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(47,95,255,0.12);
+      border: 1px solid rgba(47,95,255,0.25);
+      border-radius: 100px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    .prize-chip.top { background: rgba(255,201,64,0.1); border-color: rgba(255,201,64,0.25); color: var(--yellow); }
+
+    .wager-val { color: var(--white); font-weight: 500; }
+    .wager-empty { color: var(--muted); font-style: italic; font-family: 'Inter', sans-serif; font-size: 12px; }
+
+    /* ─── PRIZE TABLE ─────────────────────────────────────────── */
+    .prize-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 48px;
+    }
+
+    .prize-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .prize-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+    }
+
+    .prize-card.p1::before { background: linear-gradient(90deg, var(--blue), var(--yellow)); animation: stripShine 2.4s ease-in-out infinite; }
+
+    @keyframes stripShine {
+      0%, 100% { opacity: 0.75; filter: brightness(1); }
+      50%      { opacity: 1;    filter: brightness(1.4); }
+    }
+
+    .prize-card.p2::before { background: linear-gradient(90deg, #2F5FFF88, #2F5FFF22); }
+    .prize-card.p3::before { background: linear-gradient(90deg, #FFC94044, #FFC94011); }
+
+    .prize-card:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: var(--glow-b); }
+
+    .prize-place {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 40px;
+      line-height: 1;
+      letter-spacing: 2px;
+      min-width: 60px;
+    }
+
+    .p1 .prize-place { color: #FFD700; }
+    .p2 .prize-place { color: #C0C0C0; }
+    .p3 .prize-place { color: #CD7F32; }
+
+    .prize-info {}
+    .prize-coins {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .prize-usd {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* ─── HOW TO JOIN ─────────────────────────────────────────── */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 28px;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(47,95,255,0.05), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .step-card:hover { border-color: var(--blue); transform: translateY(-3px); box-shadow: var(--glow-b); }
+    .step-card:hover::after { opacity: 1; }
+
+    .step-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 72px;
+      line-height: 1;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, rgba(47,95,255,0.5), rgba(255,201,64,0.3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+    }
+
+    .step-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .step-body {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .step-body a { color: var(--blue); text-decoration: none; }
+    .step-body a:hover { color: var(--yellow); }
+    .step-body strong { color: var(--white); }
+
+    /* ─── SOCIALS ─────────────────────────────────────────────── */
+    .socials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 48px;
+    }
+
+    .social-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: all 0.2s;
+    }
+
+    .social-card:hover { border-color: var(--yellow); transform: translateY(-3px); box-shadow: var(--glow-y); }
+
+    .social-platform {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+
+    .social-handle {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 2px;
+      color: var(--white);
+    }
+
+    .social-desc {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ─── FOOTER ──────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 60px 40px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      letter-spacing: 4px;
+      background: linear-gradient(135deg, var(--blue), var(--yellow));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+
+    .footer-tagline {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--blue); }
+
+    .footer-disclaimer {
+      font-size: 11px;
+      color: #4a4f68;
+      max-width: 700px;
+      margin: 0 auto 24px;
+      line-height: 1.7;
+    }
+
+    .footer-disclaimer strong { color: var(--muted); }
+
+    .footer-copy {
+      font-size: 11px;
+      color: #353a52;
+      letter-spacing: 1px;
+    }
+
+    /* ─── DIAGONAL DIVIDER ────────────────────────────────────── */
+    .slash-divider {
+      width: 100%;
+      height: 40px;
+      background: linear-gradient(135deg, var(--bg) 49%, var(--card) 49%);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── COUNTDOWN TICK ──────────────────────────────────────── */
+    .cd-num.tick { animation: tickPulse 0.5s ease; }
+
+    @keyframes tickPulse {
+      0%   { box-shadow: 0 0 0 rgba(79,195,255,0);    border-color: rgba(79,195,255,0.2); }
+      35%  { box-shadow: 0 0 16px rgba(79,195,255,0.55); border-color: rgba(79,195,255,0.8); }
+      100% { box-shadow: 0 0 0 rgba(79,195,255,0);    border-color: rgba(79,195,255,0.2); }
+    }
+
+    /* ─── ADMIN OVERRIDE PANEL ────────────────────────────────── */
+    .admin-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2,4,9,0.78);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+      animation: overlayFade 0.2s ease;
+    }
+    .admin-overlay.hidden { display: none; }
+
+    @keyframes overlayFade { from { opacity: 0; } to { opacity: 1; } }
+
+    .admin-panel {
+      background: var(--card);
+      border: 1px solid rgba(47,95,255,0.4);
+      box-shadow: 0 0 60px rgba(47,95,255,0.25), 0 20px 60px rgba(0,0,0,0.6);
+      border-radius: 14px;
+      padding: 32px;
+      width: 100%;
+      max-width: 420px;
+      animation: panelUp 0.25s ease;
+    }
+
+    @keyframes panelUp {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .admin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .admin-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 1.5px;
+      background: linear-gradient(135deg, var(--blue), var(--yellow));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .admin-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 28px; height: 28px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.2s;
+    }
+    .admin-close:hover { color: var(--yellow); border-color: var(--yellow); }
+
+    .admin-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .admin-row {
+      display: grid;
+      grid-template-columns: 42px 1fr 92px;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .admin-rank {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-align: center;
+    }
+    .admin-rank.r1 { color: #FFD700; }
+    .admin-rank.r2 { color: #C0C0C0; }
+    .admin-rank.r3 { color: #CD7F32; }
+
+    .admin-input {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      width: 100%;
+      min-width: 0;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .admin-input:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(47,95,255,0.18);
+    }
+    .admin-wager { font-family: 'JetBrains Mono', monospace; }
+
+    .admin-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .admin-actions .btn { flex: 1; justify-content: center; }
+
+    .admin-hint {
+      font-size: 10px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ─── REDUCED MOTION ──────────────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+
+    /* ─── MOBILE ──────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 100px 20px 60px; }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .countdown-bar { padding: 16px 20px; flex-direction: column; gap: 16px; }
+      .section { padding: 60px 20px; }
+      .steps { grid-template-columns: 1fr; }
+      .prize-grid { grid-template-columns: 1fr; }
+      .lb-table thead th:nth-child(3), .lb-table td:nth-child(3) { display: none; }
+      footer { padding: 40px 20px; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-ctas .btn:first-child { display: none; }
+      .admin-row { grid-template-columns: 34px 1fr 78px; gap: 6px; }
+      .admin-panel { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <!-- NAV -->
+  <nav id="top">
+    <a class="nav-logo" href="#top">END1DY</a>
+    <ul class="nav-links">
+      <li><a href="#leaderboard">Leaderboard</a></li>
+      <li><a href="#prizes">Prizes</a></li>
+      <li><a href="#join">How to Join</a></li>
+      <li><a href="#socials">Socials</a></li>
+    </ul>
+    <div class="nav-ctas">
+      <a href="https://bloxflip.com/a/endidy" class="btn btn-ghost" target="_blank">Play Bloxflip</a>
+      <a href="https://kick.com/end1dy" class="btn btn-primary" target="_blank">Watch Live</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-glow-2"></div>
+    <div style="position:relative; z-index:2;">
+      <div class="live-badge">
+        <div class="live-dot"></div>
+        Live Leaderboard · Code endidy
+      </div>
+      <h1 class="hero-title">
+        <span class="line1">CLIMB THE BOARD</span>
+        <span class="line2">END1DY</span>
+      </h1>
+      <p class="hero-sub">
+        Wager on Bloxflip under code <strong>endidy</strong>. Only the top 3 biggest wagerers make the leaderboard — and split a <strong>9,000 flip coins (≈$18)</strong> prize every period.
+      </p>
+      <div style="display:flex; justify-content:center; margin-bottom: 36px;">
+        <div class="code-copy" onclick="copyCode()" title="Copy affiliate code">
+          <span class="code-label">Affiliate Code</span>
+          <span class="code-value">endidy</span>
+          <span class="code-icon">⎘</span>
+        </div>
+      </div>
+      <div class="hero-btns">
+        <a href="https://bloxflip.com/a/endidy" class="btn btn-primary" target="_blank">Play on Bloxflip</a>
+        <a href="#leaderboard" class="btn btn-outline-m">View Standings</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS STRIP -->
+  <div class="stats-strip">
+    <div class="stat-cell">
+      <div class="stat-num">$18</div>
+      <div class="stat-label">Total Prize Pool</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Players Ranked</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Paid Places</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">9K</div>
+      <div class="stat-label">Flip Coins</div>
+    </div>
+  </div>
+
+  <!-- COUNTDOWN BAR -->
+  <div class="countdown-bar">
+    <span class="countdown-label" id="period-label">Period ends Aug 9</span>
+    <div class="countdown-units">
+      <div class="cd-unit">
+        <div class="cd-num" id="cd-days">00</div>
+        <div class="cd-label">Days</div>
+      </div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit">
+        <div class="cd-num" id="cd-hrs">00</div>
+        <div class="cd-label">Hrs</div>
+      </div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit">
+        <div class="cd-num" id="cd-min">00</div>
+        <div class="cd-label">Min</div>
+      </div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit">
+        <div class="cd-num" id="cd-sec">00</div>
+        <div class="cd-label">Sec</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEADERBOARD -->
+  <section id="leaderboard">
+    <div class="section">
+      <div class="section-eyebrow">Live Standings · Ranked by Wager</div>
+      <h2 class="section-title">THE LEADERBOARD</h2>
+      <p class="section-sub">Standings update through the period. Only the top 3 wagerers make the board.</p>
+      <p style="font-size:11px; color:var(--muted); margin-bottom:20px; font-family:'JetBrains Mono',monospace;" id="lb-status"></p>
+
+      <table class="lb-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Player</th>
+            <th>Prize</th>
+            <th>Wagered</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Ranks 1–15 will be injected by JS -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PRIZES -->
+  <section id="prizes" style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="section">
+      <div class="section-eyebrow">$18 · 9,000 Flip Coins</div>
+      <h2 class="section-title">PRIZE BREAKDOWN</h2>
+      <p class="section-sub">Three paid places every period. Finish in the money and your flip coins are paid out at period end.</p>
+
+      <div class="prize-grid">
+        <div class="prize-card p1">
+          <div class="prize-place">1ST</div>
+          <div class="prize-info">
+            <div class="prize-coins">5,000 coins</div>
+            <div class="prize-usd">≈ $10 USD</div>
+          </div>
+        </div>
+        <div class="prize-card p2">
+          <div class="prize-place">2ND</div>
+          <div class="prize-info">
+            <div class="prize-coins">3,000 coins</div>
+            <div class="prize-usd">≈ $6 USD</div>
+          </div>
+        </div>
+        <div class="prize-card p3">
+          <div class="prize-place">3RD</div>
+          <div class="prize-info">
+            <div class="prize-coins">1,000 coins</div>
+            <div class="prize-usd">≈ $2 USD</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO JOIN -->
+  <section id="join">
+    <div class="section">
+      <div class="section-eyebrow">Three Steps</div>
+      <h2 class="section-title">HOW TO JOIN</h2>
+      <p class="section-sub">No sign-ups, no forms. Just play under the End1dy code and the board tracks you automatically.</p>
+
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-title">Use Code endidy</div>
+          <p class="step-body">Head to <a href="https://bloxflip.com/a/endidy" target="_blank">bloxflip.com/a/endidy</a> or enter affiliate code <strong>endidy</strong> in the Bloxflip cashier.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-title">Wager &amp; Play</div>
+          <p class="step-body">Every coin you wager on Bloxflip while under the code counts toward your total. The more you play, the higher you climb.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-title">Climb &amp; Cash Out</div>
+          <p class="step-body">Finish in the top 3 when the period ends on <strong>August 9</strong> and collect your share of the 9,000 flip coin prize.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIALS -->
+  <section id="socials" style="background: var(--bg2); border-top: 1px solid var(--border);">
+    <div class="section">
+      <div class="section-eyebrow">Follow End1dy</div>
+      <h2 class="section-title">JOIN THE COMMUNITY</h2>
+      <p class="section-sub">Catch the streams live, jump in the Discord, and stay locked in for giveaways and leaderboard resets.</p>
+
+      <div class="socials-grid">
+        <a href="https://kick.com/end1dy" class="social-card" target="_blank">
+          <div class="social-platform">Kick</div>
+          <div class="social-handle">END1DY</div>
+          <div class="social-desc">Live streams · kick.com/end1dy</div>
+        </a>
+        <a href="https://bloxflip.com/a/endidy" class="social-card" target="_blank">
+          <div class="social-platform">Bloxflip</div>
+          <div class="social-handle">CODE ENDIDY</div>
+          <div class="social-desc">Play under code · endidy</div>
+        </a>
+        <a href="#" class="social-card" target="_blank">
+          <div class="social-platform">Discord</div>
+          <div class="social-handle">JOIN US</div>
+          <div class="social-desc">Join the community</div>
+        </a>
+        <a href="#" class="social-card" target="_blank">
+          <div class="social-platform">X / Twitter</div>
+          <div class="social-handle">@END1DY</div>
+          <div class="social-desc">Updates &amp; clips</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">END1DY</div>
+    <div class="footer-tagline">Bloxflip Leaderboard · Est. 2026</div>
+    <div class="footer-links">
+      <a href="https://kick.com/end1dy" target="_blank">Kick</a>
+      <a href="https://bloxflip.com/a/endidy" target="_blank">Bloxflip</a>
+      <a href="#" target="_blank">Discord</a>
+      <a href="#" target="_blank">Twitter / X</a>
+    </div>
+    <p class="footer-disclaimer">
+      <strong>18+ only. Gamble responsibly.</strong> This leaderboard is run by the End1dy community and is not affiliated with, endorsed by, or operated by Bloxflip or Kick. Prizes are awarded in flip coins; USD figures are approximate values. Wagering involves risk — only play with what you can afford to lose. If gambling stops being fun, take a break. Help: <strong>1-800-522-4700</strong>.
+    </p>
+    <div class="footer-copy">© 2026 End1dy. All rights reserved.</div>
+  </footer>
+
+  <!-- ADMIN OVERRIDE PANEL — hidden, opened by the secret keystroke command -->
+  <div id="admin-overlay" class="admin-overlay hidden">
+    <div class="admin-panel">
+      <div class="admin-header">
+        <span class="admin-title">Manual Board Override</span>
+        <button class="admin-close" onclick="closeAdminPanel()" aria-label="Close">✕</button>
+      </div>
+      <p class="admin-note">Set the top 3 names &amp; wagered amounts by hand. This overrides the live feed until you clear it.</p>
+
+      <div class="admin-row">
+        <span class="admin-rank r1">1ST</span>
+        <input type="text" class="admin-input admin-name" id="admin-name-1" placeholder="Player name" maxlength="24" autocomplete="off">
+        <input type="number" class="admin-input admin-wager" id="admin-wager-1" placeholder="Wagered" min="0" autocomplete="off">
+      </div>
+      <div class="admin-row">
+        <span class="admin-rank r2">2ND</span>
+        <input type="text" class="admin-input admin-name" id="admin-name-2" placeholder="Player name" maxlength="24" autocomplete="off">
+        <input type="number" class="admin-input admin-wager" id="admin-wager-2" placeholder="Wagered" min="0" autocomplete="off">
+      </div>
+      <div class="admin-row">
+        <span class="admin-rank r3">3RD</span>
+        <input type="text" class="admin-input admin-name" id="admin-name-3" placeholder="Player name" maxlength="24" autocomplete="off">
+        <input type="number" class="admin-input admin-wager" id="admin-wager-3" placeholder="Wagered" min="0" autocomplete="off">
+      </div>
+
+      <div class="admin-actions">
+        <button class="btn btn-primary" onclick="saveAdminOverride()">Save &amp; Apply</button>
+        <button class="btn btn-ghost" onclick="clearAdminOverride()">Clear / Go Live</button>
+      </div>
+      <p class="admin-hint">Esc or click outside to close</p>
+    </div>
+  </div>
+
+  <script>
+    // ─────────────────────────────────────────────────────────────
+    // CONFIG
+    // ─────────────────────────────────────────────────────────────
+    // To go fully live, point API_URL at your backend proxy that
+    // holds your Bloxflip session token and returns JSON like:
+    //   { leaderboard: [{ username, wagered }, ...] }
+    //
+    // Example proxy call (Cloudflare Worker / Vercel function):
+    //   fetch('https://api.bloxflip.com/affiliates/leaderboard', {
+    //     headers: { 'x-auth-token': process.env.BF_TOKEN }
+    //   })
+    //
+    // Set LIVE = true and fill in your proxy URL to enable.
+    // ─────────────────────────────────────────────────────────────
+    const LIVE     = true;
+    const API_URL  = '/api/leaderboard'; // same-origin — no domain needed on Vercel
+    // Refresh interval while live (ms)
+    const REFRESH  = 60_000;
+
+    // Period end — over a month out (Jul 5 → Aug 9, 2026)
+    const PERIOD_END = new Date('2026-08-09T23:59:59');
+
+    // Prize table (place 1–3 only)
+    const PRIZES = [
+      { coins: '5,000', usd: '$10' },
+      { coins: '3,000', usd: '$6'  },
+      { coins: '1,000', usd: '$2'  },
+    ];
+
+    // ── Helpers ──────────────────────────────────────────────────
+    const rankClass = r => ['','rank-1','rank-2','rank-3'][r] ?? 'rank-other';
+    const fmt = n => Number(n).toLocaleString();
+
+    // ── Copy affiliate code ──────────────────────────────────────
+    function copyCode() {
+      navigator.clipboard.writeText('endidy').then(() => {
+        const el = document.querySelector('.code-value');
+        const orig = el.textContent;
+        el.textContent = 'Copied!';
+        setTimeout(() => el.textContent = orig, 1800);
+      });
+    }
+
+    // ── Countdown timer ──────────────────────────────────────────
+    function updateCountdown() {
+      let diff = Math.max(0, PERIOD_END - Date.now());
+      const days = Math.floor(diff / 86_400_000); diff %= 86_400_000;
+      const hrs  = Math.floor(diff /  3_600_000); diff %=  3_600_000;
+      const min  = Math.floor(diff /     60_000); diff %=     60_000;
+      const sec  = Math.floor(diff /      1_000);
+      document.getElementById('cd-days').textContent = String(days).padStart(2,'0');
+      document.getElementById('cd-hrs' ).textContent = String(hrs ).padStart(2,'0');
+      document.getElementById('cd-min' ).textContent = String(min ).padStart(2,'0');
+      const secEl = document.getElementById('cd-sec');
+      secEl.textContent = String(sec).padStart(2,'0');
+      // tiny glow tick every second for a "live" feel
+      secEl.classList.remove('tick');
+      void secEl.offsetWidth; // restart animation
+      secEl.classList.add('tick');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ── Leaderboard rendering ────────────────────────────────────
+    function renderBoard(players) {
+      const tbody = document.querySelector('.lb-table tbody');
+      tbody.innerHTML = '';
+
+      // Pad to 3 rows
+      const rows = [...players];
+      while (rows.length < 3) rows.push(null);
+
+      rows.slice(0, 3).forEach((p, i) => {
+        const rank = i + 1;
+        const prize = PRIZES[i];
+        const tr = document.createElement('tr');
+        tr.className = rankClass(rank);
+
+        const prizeHtml = prize
+          ? `<span class="prize-chip ${rank <= 3 ? 'top' : ''}">${prize.coins} · ${prize.usd}</span>`
+          : `<span style="color:var(--muted);font-size:12px">—</span>`;
+
+        const wagerHtml = p
+          ? `<span class="wager-val">${fmt(p.wagered)}</span>`
+          : `<span class="wager-empty">Awaiting players</span>`;
+
+        const nameHtml = p
+          ? `<span class="player-name">${p.username}</span>`
+          : `<span class="player-name" style="color:var(--muted)">—</span>`;
+
+        tr.innerHTML = `
+          <td><span class="rank-badge">${rank}</span></td>
+          <td>${nameHtml}</td>
+          <td>${prizeHtml}</td>
+          <td>${wagerHtml}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // ── Manual override storage (falls back to in-memory if storage is blocked) ──
+    const memoryStore = {};
+    function storageGet(key)      { try { return localStorage.getItem(key); } catch (e) { return memoryStore[key] ?? null; } }
+    function storageSet(key, val) { try { localStorage.setItem(key, val); }  catch (e) { memoryStore[key] = val; } }
+    function storageRemove(key)   { try { localStorage.removeItem(key); }    catch (e) { delete memoryStore[key]; } }
+
+    let manualOverride = null;
+    try {
+      const saved = storageGet('endidy_override');
+      if (saved) manualOverride = JSON.parse(saved);
+    } catch (e) { manualOverride = null; }
+
+    // ── Admin panel controls ───────────────────────────────────────
+    function openAdminPanel() {
+      const src = manualOverride?.players ?? [];
+      for (let i = 0; i < 3; i++) {
+        document.getElementById(`admin-name-${i+1}`).value  = src[i]?.username ?? '';
+        document.getElementById(`admin-wager-${i+1}`).value = src[i]?.wagered  ?? '';
+      }
+      document.getElementById('admin-overlay').classList.remove('hidden');
+      document.getElementById('admin-name-1').focus();
+    }
+
+    function closeAdminPanel() {
+      document.getElementById('admin-overlay').classList.add('hidden');
+    }
+
+    function saveAdminOverride() {
+      const players = [1, 2, 3].map(i => {
+        const name    = document.getElementById(`admin-name-${i}`).value.trim();
+        const wagered = Number(document.getElementById(`admin-wager-${i}`).value) || 0;
+        return name ? { username: name, wagered } : null;
+      }).filter(Boolean);
+
+      manualOverride = { players };
+      storageSet('endidy_override', JSON.stringify(manualOverride));
+      closeAdminPanel();
+      fetchLeaderboard();
+    }
+
+    function clearAdminOverride() {
+      manualOverride = null;
+      storageRemove('endidy_override');
+      closeAdminPanel();
+      fetchLeaderboard();
+    }
+
+    document.getElementById('admin-overlay').addEventListener('click', (e) => {
+      if (e.target.id === 'admin-overlay') closeAdminPanel();
+    });
+
+    // ── Secret trigger — type /activatefuncsendidyboard2232 anywhere on the page ──
+    const ADMIN_CODE = '/activatefuncsendidyboard2232';
+    let keyBuffer = '';
+    window.addEventListener('keydown', (e) => {
+      const tag = (e.target.tagName || '').toLowerCase();
+      if (e.key === 'Escape') { closeAdminPanel(); return; }
+      if (tag === 'input' || tag === 'textarea') return; // don't hijack typing in the panel itself
+      if (e.key.length === 1) {
+        keyBuffer = (keyBuffer + e.key).slice(-ADMIN_CODE.length);
+        if (keyBuffer.toLowerCase() === ADMIN_CODE.toLowerCase()) {
+          keyBuffer = '';
+          openAdminPanel();
+        }
+      }
+    });
+
+    // ── Live fetch ───────────────────────────────────────────────
+    async function fetchLeaderboard() {
+      if (manualOverride) {
+        renderBoard(manualOverride.players);
+        const status = document.getElementById('lb-status');
+        if (status) status.textContent = 'Manual override active';
+        return;
+      }
+
+      if (!LIVE) {
+        // Placeholder — remove once your proxy is live
+        renderBoard([]);
+        return;
+      }
+
+      const status = document.getElementById('lb-status');
+      try {
+        const res  = await fetch(API_URL);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        // Expected shape: { leaderboard: [{ username, wagered }, ...] }
+        renderBoard(data.leaderboard ?? []);
+        if (status) status.textContent = `Updated ${new Date().toLocaleTimeString()}`;
+      } catch (err) {
+        console.error('Leaderboard fetch failed:', err);
+        if (status) status.textContent = 'Failed to load — retrying…';
+        renderBoard([]);
+      }
+    }
+
+    fetchLeaderboard();
+    if (LIVE) setInterval(fetchLeaderboard, REFRESH);
+  </script>
+</body>
+</html>
